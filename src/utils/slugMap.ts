@@ -883,6 +883,32 @@ export const slugMap: Record<string, Record<string, string>> = {
     'ja': 'understanding-vitamin-deficiency-blood-test-results',
     'ko': 'understanding-vitamin-deficiency-blood-test-results',
     'zh': 'understanding-vitamin-deficiency-blood-test-results'
+  },
+  'bulgarian-healthcare-pkk-guide': {
+    'en': 'bulgarian-healthcare-pkk-guide',
+    'fr': 'bulgarian-healthcare-pkk-guide',
+    'es': 'bulgarian-healthcare-pkk-guide',
+    'de': 'bulgarian-healthcare-pkk-guide',
+    'nl': 'bulgarian-healthcare-pkk-guide',
+    'pt': 'bulgarian-healthcare-pkk-guide',
+    'ro': 'bulgarian-healthcare-pkk-guide',
+    'it': 'bulgarian-healthcare-pkk-guide',
+    'sv': 'bulgarian-healthcare-pkk-guide',
+    'da': 'bulgarian-healthcare-pkk-guide',
+    'no': 'bulgarian-healthcare-pkk-guide',
+    'pl': 'bulgarian-healthcare-pkk-guide',
+    'cs': 'bulgarian-healthcare-pkk-guide',
+    'lt': 'bulgarian-healthcare-pkk-guide',
+    'lv': 'bulgarian-healthcare-pkk-guide',
+    'tr': 'bulgarian-healthcare-pkk-guide',
+    'bg': 'bulgarian-healthcare-pkk-guide',
+    'ru': 'bulgarian-healthcare-pkk-guide',
+    'el': 'bulgarian-healthcare-pkk-guide',
+    'ar': 'bulgarian-healthcare-pkk-guide',
+    'ar-MA': 'bulgarian-healthcare-pkk-guide',
+    'ja': 'bulgarian-healthcare-pkk-guide',
+    'ko': 'bulgarian-healthcare-pkk-guide',
+    'zh': 'bulgarian-healthcare-pkk-guide'
   }
 };
 

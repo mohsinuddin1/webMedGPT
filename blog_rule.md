@@ -457,21 +457,27 @@ Every article across all 25 languages must read like a consultation with an empa
 - **Image**: `https://images.unsplash.com/photo-1579154341184-22069e4614d2?q=80&w=1200&auto=format&fit=crop`
 - **Topics Covered**: Decoding laboratory terminology (`Reactive`, `Non-Reactive`, `Detected`, `Not Detected`, `Equivocal`, `S/CO`, `RPR`/`VDRL` titers, `copies/mL` & `IU/mL`), pathogen-by-pathogen interpretation table (Chlamydia & Gonorrhea `NAAT`/`PCR` including pharyngeal/rectal site specificity, 4th-gen `HIV Ag/Ab` vs. `HIV-1 RNA NAT`, two-step Syphilis `RPR` titer tracking vs. lifelong `TPPA`/`FTA-ABS` memory, `HSV-1`/`HSV-2` lesion `PCR` vs. low-positive `IgG` `1.10–3.00` false-positive caveats, `HBV` immunity vs. infection, `HCV` reflex `RNA`, Trichomoniasis), CDC window periods (10–33d NAT, 18–45d lab Ag/Ab, 7–14d bacterial NAAT, 6–12w syphilis/HSV), 72-hour emergency `PEP` rule, biologic false positives & `U=U`, emergency red flags (PID, testicular torsion, neurosyphilis, <72h HIV exposure), 5 post-result action steps, 5 doctor questions, private MedGPT analysis across all 25 locales.
 
+### Blog 31 — Bulgarian Healthcare Lab Guide: ПКК, Биохимия, and НЗОК
+- **Slug**: `bulgarian-healthcare-pkk-guide`
+- **Tags**: Bulgarian Healthcare, Lab Tests, Multilingual Health, Blood Tests
+- **Image**: `https://images.unsplash.com/photo-1579165466741-7f35e4755660?q=80&w=1200&auto=format&fit=crop`
+- **Topics Covered**: Bulgarian healthcare structure (Личен лекар / ОПЛ gatekeeping, НЗОК statutory insurance, electronic referral №4 / Бл. МЗ-НЗОК №4 valid for 30 calendar days at contracted МДЛ labs, nominal sample collection fee, annual free preventive checkup Годишен профилактичен преглед for 18+ including ПКК, АСАТ, АЛАТ, and creatinine for 20–65), digital health records in НЗИС / еЗдраве (`my.his.bg` via КЕП or QR-paired mobile app), private walk-in lab networks without referral (Ramus, Synevo, Kandilarov, Cibalab, Bodimed, Lina), ПКК (Пълна кръвна картина) & ДКК white cell differential (`Sg` segmented vs `St` band neutrophils / олевяване, СУЕ / ESR), Bulgarian Biochemistry SI units (`g/L` hemoglobin, `mmol/L` glucose/lipids, `µmol/L` creatinine/bilirubin/uric acid, `U/L` АСАТ/АЛАТ) with dual-unit US conventional conversion table, `H`/`L` arrows & 95% Gaussian reference intervals, emergency red flags (`112` / Спешно отделение: Hb < 70 g/L, PLT < 20 × 10⁹/L, febrile neutropenia, K+ > 6.5 mmol/L), 5 GP follow-up questions, MedGPT Cyrillic & Latin AI report decoding across all 24 localized editions.
+
 ---
 
 ## 4. Upcoming Topic Roadmap (`idea_blog.md`)
 
-All future blog posts (Blog 31, Blog 34 through Blog 50) **must** be selected from the comprehensive research roadmap documented in `idea_blog.md`.
+All future blog posts (Blog 34 through Blog 50) **must** be selected from the comprehensive research roadmap documented in `idea_blog.md`.
 
 ### Next Topics in Queue
-- **Blog 31** — Bulgarian Healthcare Lab Guide: ПКК, Биохимия, and НЗОК (`bulgarian-healthcare-pkk-guide`)
 - **Blog 46** — How to Prepare for a Blood Test: Fasting, Hydration, and Timing Tips (`how-to-prepare-for-a-blood-test`)
+- **Blog 49** — Mental Health and Lab Tests: Blood Markers That Affect Anxiety and Mood (`blood-tests-for-anxiety-and-depression`)
 
 ### Topic Clusters Overview
 Refer to `idea_blog.md` for complete keyword metrics, long-tail variants, target GEOs, and MedGPT feature mappings:
 - **Cluster A (Blog 9–18)**: Blood & Lab Report Deep Dives *(Blogs 9–18 completed; Cluster A 100% complete)*
 - **Cluster B (Blog 19–25)**: X-Ray & Imaging Reports *(Blogs 19–25 completed; Cluster B 100% complete)*
-- **Cluster C (Blog 26–32)**: Multilingual & GEO-Targeted Health Systems *(Blogs 26–30 & 32 completed; Blog 31 Bulgarian НЗОК pending)*
+- **Cluster C (Blog 26–32)**: Multilingual & GEO-Targeted Health Systems *(Blogs 26–32 completed; Cluster C 100% complete)*
 - **Cluster D (Blog 34–37, Blog 51)**: Medication, Drug Interactions & Safety *(Polypharmacy, Antibiotic Resistance, Supplements & Drugs, Missed Dose Guide; Blog 51 Common Drug-Food Interactions completed; Blog 33 reassigned to Best Blood Test Tracking Apps)*
 - **Cluster E (Blog 38–44)**: Chronic Conditions & Preventive Health *(CKD Stages, Fatty Liver/NAFLD, Allergy IgE Panels, Stool/Gut Tests, PSA/Prostate, Blog 43 STI Panels completed, Pregnancy Labs)*
 - **Cluster F (Blog 33, Blog 45–50)**: Digital Health, AI & Patient Empowerment *(Best Blood Test Tracking Apps [Blog 33 completed], AI vs Google, Blood Test Prep/Fasting, Reference Ranges by Age, Health Insurance Coverage, Mental Health & Blood Markers, Beginner's Guide)*
@@ -487,7 +493,7 @@ Prioritize remaining unpublished high-volume / high-conversion topics from the q
 7. **Blog 44**: Pregnancy Blood Tests Explained: hCG, Blood Type, Glucose Tolerance (8K–12K/mo)
 8. ~~**Blog 19**: How to Read a Chest X-Ray Report: A Patient's Plain-English Guide~~ *(Completed)*
 9. ~~**Blog 51**: Common Drug-Food Interactions You Need to Know: Beyond Grapefruit (8K–12K/mo)~~ *(Completed)*
-10. **Blog 31**: Bulgarian Healthcare Lab Guide: ПКК, Биохимия, and НЗОК *(Completes Cluster C)*
+10. ~~**Blog 31**: Bulgarian Healthcare Lab Guide: ПКК, Биохимия, and НЗОК~~ *(Completed — Cluster C 100% complete)*
 
 ---
 
