@@ -909,6 +909,32 @@ export const slugMap: Record<string, Record<string, string>> = {
     'ja': 'bulgarian-healthcare-pkk-guide',
     'ko': 'bulgarian-healthcare-pkk-guide',
     'zh': 'bulgarian-healthcare-pkk-guide'
+  },
+  'top-apps-to-understand-lab-reports-plain-english': {
+    'en': 'top-apps-to-understand-lab-reports-plain-english',
+    'fr': 'top-apps-to-understand-lab-reports-plain-english',
+    'es': 'top-apps-to-understand-lab-reports-plain-english',
+    'de': 'top-apps-to-understand-lab-reports-plain-english',
+    'nl': 'top-apps-to-understand-lab-reports-plain-english',
+    'pt': 'top-apps-to-understand-lab-reports-plain-english',
+    'ro': 'top-apps-to-understand-lab-reports-plain-english',
+    'it': 'top-apps-to-understand-lab-reports-plain-english',
+    'sv': 'top-apps-to-understand-lab-reports-plain-english',
+    'da': 'top-apps-to-understand-lab-reports-plain-english',
+    'no': 'top-apps-to-understand-lab-reports-plain-english',
+    'pl': 'top-apps-to-understand-lab-reports-plain-english',
+    'cs': 'top-apps-to-understand-lab-reports-plain-english',
+    'lt': 'top-apps-to-understand-lab-reports-plain-english',
+    'lv': 'top-apps-to-understand-lab-reports-plain-english',
+    'tr': 'top-apps-to-understand-lab-reports-plain-english',
+    'bg': 'top-apps-to-understand-lab-reports-plain-english',
+    'ru': 'top-apps-to-understand-lab-reports-plain-english',
+    'el': 'top-apps-to-understand-lab-reports-plain-english',
+    'ar': 'top-apps-to-understand-lab-reports-plain-english',
+    'ar-MA': 'top-apps-to-understand-lab-reports-plain-english',
+    'ja': 'top-apps-to-understand-lab-reports-plain-english',
+    'ko': 'top-apps-to-understand-lab-reports-plain-english',
+    'zh': 'top-apps-to-understand-lab-reports-plain-english'
   }
 };
 
