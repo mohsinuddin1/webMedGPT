@@ -191,6 +191,11 @@
   ],
   "redirects": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
       "source": "/nb/blog/forsta-bivirkninger-av-medisiner",
       "destination": "/no/blog/forsta-medisinbivirkninger",
       "statusCode": 301

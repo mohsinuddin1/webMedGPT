@@ -20,21 +20,31 @@ export interface Props {
   about?: string[];
   mentions?: string[];
   sources?: Array<{ name: string; url: string; description?: string }>;
+  noindex?: boolean;
   lang?: string;
   dir?: 'ltr' | 'rtl';
   hreflangAlternates?: Array<{ lang: string; href: string }>;
   faqs?: Array<{ question: string; answer: string }>;
 }
 
-const { title, description, pubDate, updatedDate, author, image, imageAlt, readingTime, tags, shortAnswer, about, mentions, sources = [], lang = 'en', dir, hreflangAlternates = [], faqs = [] } = Astro.props;
+const { title, description, pubDate, updatedDate, author, image, imageAlt, readingTime, tags, shortAnswer, about, mentions, sources = [], noindex = false, lang = 'en', dir, hreflangAlternates = [], faqs = [] } = Astro.props;
 
-const formattedPubDate = pubDate.toLocaleDateString('en-US', {
+const DATE_LOCALES: Record<string, string> = {
+  en: 'en-US', ar: 'ar-SA', 'ar-ma': 'ar-MA', fr: 'fr-FR', es: 'es-ES',
+  de: 'de-DE', nl: 'nl-NL', pt: 'pt-PT', ro: 'ro-RO', it: 'it-IT',
+  sv: 'sv-SE', da: 'da-DK', no: 'nb-NO', nb: 'nb-NO', pl: 'pl-PL',
+  cs: 'cs-CZ', lt: 'lt-LT', lv: 'lv-LV', tr: 'tr-TR', bg: 'bg-BG',
+  ru: 'ru-RU', el: 'el-GR', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN',
+};
+const dateLocale = DATE_LOCALES[(lang || 'en').toLowerCase()] || 'en-US';
+
+const formattedPubDate = pubDate.toLocaleDateString(dateLocale, {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
 });
 
-const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', {
+const formattedUpdatedDate = updatedDate?.toLocaleDateString(dateLocale, {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
@@ -55,6 +65,7 @@ const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', {
   about={about}
   mentions={mentions}
   sources={sources}
+  noindex={noindex}
   lang={lang}
   dir={dir}
   showLanguageSwitcher={true}
@@ -90,6 +101,17 @@ const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', {
         {formattedUpdatedDate && (
           <p class="blog-post__updated">{getUITranslation(lang, 'updated')} {formattedUpdatedDate}</p>
         )}
+        <div class="blog-post__trust-bar">
+          <a href="/editorial-policy" class="blog-post__trust-link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>{getUITranslation(lang, 'editorialBadge')}</span>
+          </a>
+          {sources.length > 0 && (
+            <a href="#medical-citations" class="blog-post__trust-sources">
+              {getUITranslation(lang, 'sourcesAndCitations')} ({sources.length}) ↓
+            </a>
+          )}
+        </div>
       </header>
       
       {image && (
@@ -102,9 +124,20 @@ const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', {
       <div class="prose">
         {shortAnswer && (
           <p class="blog-post__short-answer">
-            <strong>Short answer:</strong> {shortAnswer}
+            <strong>{getUITranslation(lang, 'shortAnswerLabel')}</strong> {shortAnswer}
           </p>
         )}
+        <aside class="blog-post__inline-cta" aria-label={getUITranslation(lang, 'tryMedGPTFree')}>
+          <span class="blog-post__inline-cta-text">{getUITranslation(lang, 'midCtaTitle')}</span>
+          <a
+            href="/download"
+            class="blog-post__inline-cta-btn"
+            data-track-location="mid_article_inline"
+            data-track-button="mid-article-cta"
+          >
+            {getUITranslation(lang, 'midCtaButton')}
+          </a>
+        </aside>
         <slot />
       </div>
 
@@ -122,7 +155,7 @@ const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', {
           <DownloadCTA variant="primary" utmMedium="blog-post" />
           <div class="blog-post__cta-qr" title="Scan with your phone to download MedGPT on Google Play">
             <img src="/images/medgpt-playstore-qr.svg" alt="Scan to install MedGPT" width="76" height="76" loading="lazy" />
-            <span>Scan with phone</span>
+            <span>{getUITranslation(lang, 'scanWithPhone')}</span>
           </div>
         </div>
       </aside>
@@ -214,6 +247,78 @@ const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', {
     font-size: var(--text-xs);
     color: var(--color-text-muted);
     margin-top: var(--space-2);
+  }
+
+  .blog-post__trust-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+    font-size: var(--text-xs);
+  }
+
+  .blog-post__trust-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .blog-post__trust-link:hover {
+    text-decoration: underline;
+  }
+
+  .blog-post__trust-sources {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+  }
+
+  .blog-post__trust-sources:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .blog-post__inline-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5);
+    margin: 0 0 var(--space-8) 0;
+    background: rgba(0, 212, 170, 0.08);
+    border: 1px solid rgba(0, 212, 170, 0.28);
+    border-radius: var(--radius-md);
+  }
+
+  .blog-post__inline-cta-text {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-primary);
+    flex: 1 1 240px;
+    line-height: 1.45;
+  }
+
+  .blog-post__inline-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    background: var(--color-accent);
+    color: #0d1117 !important;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    border-radius: 999px;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+  }
+
+  .blog-post__inline-cta-btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
   }
 
   .blog-post__cta {

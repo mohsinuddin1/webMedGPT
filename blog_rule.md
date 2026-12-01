@@ -151,7 +151,7 @@ Because Microsoft Copilot, Bing AI answers, and external AI retrieval pipelines 
    - Bing and Copilot share the same core crawling, indexing, and ranking engine: clean semantic HTML, crisp keyword alignment in `title`/H1/intro, valid XML sitemaps (`sitemap-index.xml` / `sitemap-0.xml`), clean canonical consolidation, and descriptive internal links directly govern Copilot grounding eligibility.
    - Keep `public/robots.txt` explicitly open to `Bingbot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `GPTBot`, and `Google-Extended`.
 2. **Mandatory IndexNow Protocol (`npm run indexnow`)**:
-   - After deploying any new blog post, translation batch, or clinical update to production, run `npm run indexnow` (`scripts/submit-indexnow.mjs`), which verifies the hosted IndexNow key and pushes all sitemap URLs directly to `https://api.indexnow.org/IndexNow` and `https://www.bing.com/indexnow` for near-instant discovery.
+   - After deploying any new blog post, translation batch, or clinical update to production, run `npm run indexnow` (`scripts/submit-indexnow.mjs`), which verifies the hosted IndexNow key and pushes all sitemap URLs directly to `https://www.bing.com/indexnow` and `https://api.indexnow.org/indexnow` for near-instant discovery.
 3. **Bing Webmaster Tools AI Performance Optimization**:
    - Optimize articles to maximize Bing Webmaster Tools **AI Performance** metrics (*Total Citations*, *Average Cited Pages*, *Grounding Queries*, *Citation Share*) by pairing conversational H2s with self-contained 40–60 word Answer Capsules, dual-unit Markdown tables, and `.gov`/`.org` primary citations.
 

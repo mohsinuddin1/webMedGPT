@@ -12,17 +12,29 @@ const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const SITEMAP_LOCAL = path.join(rootDir, 'dist', 'sitemap-0.xml');
 const SITEMAP_URL = `https://${HOST}/sitemap-0.xml`;
 
+// Submit to Bing first to warm Microsoft's shared IndexNow key cache, then canonical lowercase IndexNow API.
 const ENDPOINTS = [
-  'https://api.indexnow.org/IndexNow',
   'https://www.bing.com/indexnow',
+  'https://api.indexnow.org/indexnow',
 ];
+
+const RETRYABLE_STATUSES = new Set([403, 429, 500, 502, 503, 504]);
+const RETRY_DELAYS_MS = [3000, 6000];
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function verifyKeyIsLive() {
   console.log(`Checking if key is live at ${KEY_LOCATION}...`);
   try {
-    const res = await fetch(KEY_LOCATION, { method: 'GET' });
+    const res = await fetch(KEY_LOCATION, {
+      method: 'GET',
+      headers: {
+        'Cache-Control': 'no-cache',
+        'User-Agent': `MedGPT-IndexNow/1.0 (+https://${HOST})`,
+      },
+    });
     if (!res.ok) {
-      console.warn(`⚠️ Key file returned HTTP ${res.status} ${res.statusText}.`);
+      console.warn(`⚠️ Key file returned HTTP ${res.status}${res.statusText ? ` ${res.statusText}` : ''}.`);
       return false;
     }
     const text = (await res.text()).trim();
@@ -47,7 +59,7 @@ async function getUrlList() {
     console.log(`Local sitemap not found. Fetching from ${SITEMAP_URL}...`);
     const res = await fetch(SITEMAP_URL);
     if (!res.ok) {
-      throw new Error(`Failed to fetch sitemap: ${res.status} ${res.statusText}`);
+      throw new Error(`Failed to fetch sitemap: ${res.status}${res.statusText ? ` ${res.statusText}` : ''}`);
     }
     xmlContent = await res.text();
   }
@@ -59,7 +71,7 @@ async function getUrlList() {
   return uniqueUrls;
 }
 
-async function submitBatch(endpoint, urls) {
+async function submitBatchWithRetry(endpoint, urls) {
   const payload = {
     host: HOST,
     key: KEY,
@@ -67,20 +79,41 @@ async function submitBatch(endpoint, urls) {
     urlList: urls,
   };
 
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-    },
-    body: JSON.stringify(payload),
-  });
+  let lastResult = null;
+  for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
+    if (attempt > 0) {
+      const waitMs = RETRY_DELAYS_MS[attempt - 1];
+      console.log(`Retrying ${endpoint} in ${waitMs / 1000}s (attempt ${attempt + 1}/${RETRY_DELAYS_MS.length + 1})...`);
+      await sleep(waitMs);
+    }
 
-  return {
-    endpoint,
-    status: response.status,
-    statusText: response.statusText,
-    ok: response.ok || response.status === 202,
-  };
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        Accept: 'application/json',
+        'User-Agent': `MedGPT-IndexNow/1.0 (+https://${HOST})`,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const bodyText = (await response.text()).trim();
+    const ok = response.ok || response.status === 202;
+
+    lastResult = {
+      endpoint,
+      status: response.status,
+      statusText: response.statusText,
+      bodyText,
+      ok,
+    };
+
+    if (ok || !RETRYABLE_STATUSES.has(response.status)) {
+      return lastResult;
+    }
+  }
+
+  return lastResult;
 }
 
 async function main() {
@@ -105,22 +138,38 @@ async function main() {
 
   // IndexNow allows up to 10,000 URLs per request
   const BATCH_SIZE = 10000;
+  let anyBatchFailedAllEndpoints = false;
+
   for (let i = 0; i < urls.length; i += BATCH_SIZE) {
     const batch = urls.slice(i, i + BATCH_SIZE);
     console.log(`\nSubmitting batch ${Math.floor(i / BATCH_SIZE) + 1} (${batch.length} URLs)...`);
 
+    let batchSucceededCount = 0;
     for (const endpoint of ENDPOINTS) {
       try {
         console.log(`Posting to ${endpoint}...`);
-        const result = await submitBatch(endpoint, batch);
-        console.log(`Response: ${result.status} ${result.statusText} (${result.ok ? 'SUCCESS' : 'FAILED'})`);
+        const result = await submitBatchWithRetry(endpoint, batch);
+        const statusDesc = result.statusText ? `${result.status} ${result.statusText}` : `${result.status}`;
+        const detail = !result.ok && result.bodyText ? ` - ${result.bodyText}` : '';
+        console.log(`Response: ${statusDesc} (${result.ok ? 'SUCCESS' : 'FAILED'})${detail}`);
+        if (result.ok) {
+          batchSucceededCount++;
+        }
       } catch (err) {
         console.error(`Error submitting to ${endpoint}:`, err.message);
       }
     }
+
+    if (batchSucceededCount === 0) {
+      anyBatchFailedAllEndpoints = true;
+    }
   }
 
   console.log('\n=== Submission Completed ===');
+  if (anyBatchFailedAllEndpoints) {
+    console.error('All IndexNow endpoints failed for at least one batch.');
+    process.exit(1);
+  }
 }
 
 main().catch((err) => {

@@ -5,7 +5,7 @@ export interface Props {
 
 const { lang = 'en' } = Astro.props;
 
-// Localized CTAs
+// Localized CTAs across all 24 supported languages
 const translations: Record<string, { title: string; subtitle: string; button: string }> = {
   en: { title: 'MedGPT AI Health App', subtitle: 'Analyze Lab Reports Instantly', button: 'Install Free' },
   es: { title: 'MedGPT App de Salud IA', subtitle: 'Analiza tus análisis al instante', button: 'Instalar Gratis' },
@@ -20,11 +20,21 @@ const translations: Record<string, { title: string; subtitle: string; button: st
   nb: { title: 'MedGPT AI Helse', subtitle: 'Forstå blodprøvesvar direkte', button: 'Installer' },
   pl: { title: 'MedGPT Zdrowie AI', subtitle: 'Analizuj wyniki badań krwi', button: 'Zainstaluj' },
   cs: { title: 'MedGPT Zdraví AI', subtitle: 'Rozumějte krevním testům', button: 'Instalovat' },
+  ro: { title: 'MedGPT Sănătate AI', subtitle: 'Înțelege analizele instant', button: 'Instalează' },
+  lt: { title: 'MedGPT Sveikata DI', subtitle: 'Supraskite kraujo tyrimus', button: 'Įdiegti' },
+  lv: { title: 'MedGPT Veselība AI', subtitle: 'Izproti asins analīzes uzreiz', button: 'Instalēt' },
+  bg: { title: 'MedGPT Здраве AI', subtitle: 'Разчетете изследванията веднага', button: 'Инсталирай' },
+  el: { title: 'MedGPT Υγεία AI', subtitle: 'Κατανοήστε εξετάσεις αίματος', button: 'Εγκατάσταση' },
   tr: { title: 'MedGPT Sağlık Yapay Zeka', subtitle: 'Tahlil sonuçlarını hemen anla', button: 'Ücretsiz Yükle' },
+  ru: { title: 'MedGPT Здоровье ИИ', subtitle: 'Расшифровка анализов крови', button: 'Скачать' },
   ar: { title: 'تطبيق MedGPT الطبي', subtitle: 'تحليل نتائج التحاليل فوراً', button: 'تثبيت مجاني' },
+  'ar-ma': { title: 'تطبيق MedGPT الطبي', subtitle: 'فهم تحاليل الدم والأشعة دابا', button: 'تيليشارجي فابور' },
+  ja: { title: 'MedGPT AI健康アプリ', subtitle: '検査結果をすぐに分かりやすく解説', button: '無料入手' },
+  ko: { title: 'MedGPT AI 건강 앱', subtitle: '혈액검사 결과 즉시 쉽게 해석', button: '무료 설치' },
+  zh: { title: 'MedGPT AI 健康助手', subtitle: '立即免费解读化验单与报告', button: '免费安装' },
 };
 
-const t = translations[lang] || translations.en;
+const t = translations[(lang || 'en').toLowerCase()] || translations.en;
 const playStoreUrl = `https://play.google.com/store/apps/details?id=com.medgptai.app&referrer=utm_source%3Dwebsite%26utm_medium%3Dsticky_mobile_bar`;
 const appStoreUrl = 'https://apps.apple.com/us/app/health-assistant-ai-wellness/id6837951020';
 ---

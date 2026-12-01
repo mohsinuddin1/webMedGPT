@@ -13,11 +13,12 @@ const siteWithSlash = `${siteClean}/`;
  * Scan blog frontmatter once at config evaluation time so sitemap <lastmod>
  * reflects real article updatedDate/pubDate instead of build timestamp.
  */
-function buildBlogLastmodMap() {
+function buildBlogIndexMetadata() {
   const map = new Map();
   const latestByLocale = new Map();
+  const noindexPaths = new Set();
   const blogRoot = path.resolve(process.cwd(), 'src/content/blog');
-  if (!fs.existsSync(blogRoot)) return { map, latestByLocale };
+  if (!fs.existsSync(blogRoot)) return { map, latestByLocale, noindexPaths };
 
   for (const langDir of fs.readdirSync(blogRoot)) {
     const fullLangDir = path.join(blogRoot, langDir);
@@ -31,7 +32,11 @@ function buildBlogLastmodMap() {
       const raw = fs.readFileSync(fullPath, 'utf8');
       const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
       let isoDate = null;
+      let isNoindex = false;
       if (fmMatch) {
+        if (/^noindex:\s*true\b/m.test(fmMatch[1])) {
+          isNoindex = true;
+        }
         const upd = fmMatch[1].match(/^updatedDate:\s*["']?([^"'\r\n]+)/m);
         const pub = fmMatch[1].match(/^pubDate:\s*["']?([^"'\r\n]+)/m);
         const rawDate = (upd && upd[1]) || (pub && pub[1]);
@@ -46,18 +51,23 @@ function buildBlogLastmodMap() {
         isoDate = fs.statSync(fullPath).mtime.toISOString();
       }
       const routePath = langLower === 'en' ? `/blog/${slug}` : `/${langLower}/blog/${slug}`;
+      if (isNoindex) {
+        noindexPaths.add(routePath);
+      }
       map.set(routePath, isoDate);
 
-      const prevLatest = latestByLocale.get(langLower);
-      if (!prevLatest || isoDate > prevLatest) {
-        latestByLocale.set(langLower, isoDate);
+      if (!isNoindex) {
+        const prevLatest = latestByLocale.get(langLower);
+        if (!prevLatest || isoDate > prevLatest) {
+          latestByLocale.set(langLower, isoDate);
+        }
       }
     }
   }
-  return { map, latestByLocale };
+  return { map, latestByLocale, noindexPaths };
 }
 
-const { map: lastmodByPath, latestByLocale } = buildBlogLastmodMap();
+const { map: lastmodByPath, latestByLocale, noindexPaths } = buildBlogIndexMetadata();
 const globalLatestIso = Array.from(latestByLocale.values()).sort().pop();
 
 export default defineConfig({
@@ -68,7 +78,11 @@ export default defineConfig({
     sitemap({
       changefreq: 'weekly',
       priority: 0.7,
-      filter: (page) => !page.replace(/\/+$/, '').endsWith('/download'),
+      filter: (page) => {
+        const p = new URL(page).pathname.replace(/\/+$/, '') || '/';
+        if (p === '/download') return false;
+        return !noindexPaths.has(p);
+      },
       serialize(item) {
         const u = new URL(item.url);
         const p = u.pathname === '/' ? '/' : u.pathname.replace(/\/+$/, '');

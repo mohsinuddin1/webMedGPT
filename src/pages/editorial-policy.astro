@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getDomain, SITE_EMAIL } from '../utils/siteConfig';
+
+const domain = getDomain();
+---
+
+<BaseLayout
+  title="Editorial Policy & Medical Source Standards — MedGPT"
+  description="How MedGPT researches, structures, cites, and updates health and laboratory test articles using primary medical organizations and transparent AI standards."
+  schemaType="legal"
+>
+  <div class="legal-content">
+    <div class="container container--blog">
+      <h1>Editorial Policy &amp; Source Standards</h1>
+      <p class="updated-date">Last Updated: December 2, 2026 &bull; MedGPT Editorial Team (PureScan AI)</p>
+
+      <p>Health and laboratory information impacts real-world decisions. At <strong>MedGPT</strong> ({domain}), every educational guide is compiled under strict editorial standards focused on factual accuracy, primary clinical references, clear unit labeling, and transparent patient-safety boundaries.</p>
+
+      <h2>1. Primary Medical Sources &amp; Citations</h2>
+      <p>We anchor every lab-test and radiology article to recognized international medical authorities, national clinical guidelines, and peer-reviewed reference frameworks, including:</p>
+      <ul>
+        <li><strong>U.S. National Library of Medicine (MedlinePlus / NIH / PubMed)</strong> for biomarker definitions, pathophysiology, and reference ranges.</li>
+        <li><strong>National Health Service (NHS)</strong> and <strong>European Society of Cardiology (ESC) / national health ministries</strong> for regional testing pathways and clinical thresholds.</li>
+        <li><strong>Mayo Clinic, Cleveland Clinic, Radiopaedia, and StatPearls</strong> for standardized imaging terminology and diagnostic context.</li>
+        <li><strong>Official drug labels &amp; regulatory monographs</strong> (FDA, EMA) for medication safety and interaction articles.</li>
+      </ul>
+      <p>Every blog post displays its cited primary references in a dedicated <strong>Sources &amp; Citations</strong> section with direct external links.</p>
+
+      <h2>2. Structured Verification &amp; AI Transparency</h2>
+      <ul>
+        <li><strong>AI-Assisted Drafting &amp; Multilingual Localization:</strong> PureScan AI uses structured AI workflows to translate and adapt clinical explanations across 24 languages so patients can read guides in their native terminology.</li>
+        <li><strong>Factual &amp; Unit Consistency Checks:</strong> Guides are verified against cited primary sources to distinguish SI units (e.g., mmol/L, g/L) from conventional units (e.g., mg/dL, g/dL) and to highlight that laboratory reference intervals vary by analyzer, age, and sex.</li>
+        <li><strong>No Fabricated Claims or Faux Credentials:</strong> We publish transparently as the <strong>MedGPT Team (PureScan AI)</strong> and clearly cite external medical organizations rather than inventing author personas.</li>
+      </ul>
+
+      <h2>3. Corrections &amp; Content Updates</h2>
+      <p>Medical guidelines evolve. When clinical thresholds or national healthcare workflows change, we update the affected guides and refresh the article's visible <code>updatedDate</code> timestamp. If you spot an outdated unit, broken citation, or translation issue, please contact us at <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a> or <a href="mailto:purescanai@outlook.com">purescanai@outlook.com</a>.</p>
+
+      <h2>4. Educational Boundary</h2>
+      <p>Content on {domain} is provided for educational and informational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. If you experience severe or acute symptoms, contact emergency medical services immediately.</p>
+    </div>
+  </div>
+</BaseLayout>

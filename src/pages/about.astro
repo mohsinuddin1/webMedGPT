@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getDomain, SITE_EMAIL } from '../utils/siteConfig';
+
+const domain = getDomain();
+---
+
+<BaseLayout
+  title="About MedGPT — AI Health & Lab Report Companion"
+  description="Learn about MedGPT by PureScan AI: our mission to make blood test results, radiology reports, and medication safety clear across 24 languages."
+  schemaType="legal"
+>
+  <div class="legal-content">
+    <div class="container container--blog">
+      <h1>About MedGPT</h1>
+      <p class="updated-date">Operated by PureScan AI &bull; {domain}</p>
+
+      <p><strong>MedGPT</strong> is an AI-powered educational health companion built by <strong>PureScan AI</strong>. Our mission is to help patients around the world understand complex blood test results, radiology impressions, and medication guidance in plain, accessible language—before and after their doctor visits.</p>
+
+      <h2>What We Help You Understand</h2>
+      <ul>
+        <li><strong>Blood &amp; Laboratory Panels:</strong> Complete Blood Count (CBC), differential WBC counts, lipid panels, liver &amp; kidney function, electrolytes, thyroid markers, HbA1c, coagulation (PT/INR/aPTT), and vitamin levels.</li>
+        <li><strong>Radiology &amp; Imaging Reports:</strong> Plain-language breakdowns of common CT, MRI, ultrasound, chest X-ray, bone X-ray, and dental X-ray terminology (such as <em>unremarkable</em>, <em>hypodense</em>, <em>hypoechoic</em>, and <em>disc bulge</em>).</li>
+        <li><strong>Multilingual Health Literacy:</strong> Educational guides and report explanations across <strong>24 languages</strong>, helping patients and expats navigate local healthcare systems and unfamiliar lab abbreviations.</li>
+      </ul>
+
+      <h2>How MedGPT Works</h2>
+      <p>Through the MedGPT mobile application on Android and iOS, users can scan or upload lab documents and ask follow-up questions in their native language. On {domain}, we publish evidence-based educational guides structured for clarity, unit accuracy, and direct answers.</p>
+
+      <h2>Privacy-First Architecture</h2>
+      <ul>
+        <li>Your uploaded reports are encrypted in transit and at rest on our servers and are automatically and permanently deleted after 30 days—or immediately from in-app Settings.</li>
+        <li>Third-party AI analysis providers process queries in real time and do not store your health documents or use them to train third-party models.</li>
+        <li>We never sell personal health data or use it for advertising. Read our full <a href="/privacy">Privacy Policy</a>.</li>
+      </ul>
+
+      <h2>Educational Scope &amp; Medical Disclaimer</h2>
+      <p>MedGPT is strictly an educational information tool and does <strong>not</strong> provide medical diagnosis, clinical prescriptions, or emergency medical advice. Always discuss your full laboratory report, imaging findings, and symptoms with a licensed physician or qualified healthcare professional. See our <a href="/editorial-policy">Editorial Policy</a> for how we compile and cite medical information.</p>
+
+      <h2>Contact</h2>
+      <ul>
+        <li><strong>Support &amp; Editorial Inquiries:</strong> <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a> / <a href="mailto:purescanai@outlook.com">purescanai@outlook.com</a></li>
+        <li><strong>Website:</strong> <a href={`https://${domain}`}>https://{domain}</a></li>
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

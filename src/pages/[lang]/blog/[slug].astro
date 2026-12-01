@@ -9,6 +9,7 @@ const siteUrl = Astro.site ? Astro.site.origin : getSiteUrl();
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
+  const indexableIds = new Set(posts.filter(p => !p.data.noindex).map(p => p.id.toLowerCase()));
   
   // Filter out English posts since they are handled by the main route
   const localizedPosts = posts.filter(post => !post.id.startsWith('en/'));
@@ -20,12 +21,13 @@ export async function getStaticPaths() {
     
     return {
       params: { lang, slug },
-      props: { post },
+      props: { post, indexableIds: Array.from(indexableIds) },
     };
   });
 }
 
-const { post } = Astro.props;
+const { post, indexableIds } = Astro.props;
+const indexableSet = new Set(indexableIds);
 const { lang } = Astro.params;
 const { Content } = await render(post);
 const faqs = extractFaqsFromMarkdown(post.body);
@@ -36,22 +38,27 @@ const localizedSlug = post.id.split('/').slice(1).join('/');
 // Find the base (English) slug for this post
 const baseSlug = getBaseSlug(localizedSlug);
 
-// Build hreflang alternates from the slug map
+// Build hreflang alternates from the slug map (excluding noindex alternates)
 const hreflangAlternates: Array<{ lang: string; href: string }> = [];
-if (baseSlug && slugMap[baseSlug]) {
-  for (const [altLang, altSlug] of Object.entries(slugMap[baseSlug])) {
-    if (altLang === 'en') {
-      hreflangAlternates.push({ lang: 'en', href: `${siteUrl}/blog/${altSlug}` });
-    } else {
-      const hreflangCode = altLang.toLowerCase() === 'ar-ma' ? 'ar-MA' : altLang.toLowerCase();
-      hreflangAlternates.push({ lang: hreflangCode, href: `${siteUrl}/${altLang.toLowerCase()}/blog/${altSlug}` });
+if (!post.data.noindex) {
+  if (baseSlug && slugMap[baseSlug]) {
+    for (const [altLang, altSlug] of Object.entries(slugMap[baseSlug])) {
+      const targetId = `${altLang.toLowerCase()}/${altSlug}`.toLowerCase();
+      if (!indexableSet.has(targetId)) continue;
+      if (altLang === 'en') {
+        hreflangAlternates.push({ lang: 'en', href: `${siteUrl}/blog/${altSlug}` });
+      } else {
+        const hreflangCode = altLang.toLowerCase() === 'ar-ma' ? 'ar-MA' : altLang.toLowerCase();
+        hreflangAlternates.push({ lang: hreflangCode, href: `${siteUrl}/${altLang.toLowerCase()}/blog/${altSlug}` });
+      }
     }
+  } else {
+    const currentHreflang = (lang || 'en').toLowerCase() === 'ar-ma' ? 'ar-MA' : (lang || 'en').toLowerCase();
+    if (indexableSet.has(`en/${baseSlug || localizedSlug}`.toLowerCase())) {
+      hreflangAlternates.push({ lang: 'en', href: `${siteUrl}/blog/${baseSlug || localizedSlug}` });
+    }
+    hreflangAlternates.push({ lang: currentHreflang, href: `${siteUrl}/${(lang || 'en').toLowerCase()}/blog/${localizedSlug}` });
   }
-} else {
-  // Fallback: always include English base URL so x-default points to English
-  const currentHreflang = (lang || 'en').toLowerCase() === 'ar-ma' ? 'ar-MA' : (lang || 'en').toLowerCase();
-  hreflangAlternates.push({ lang: 'en', href: `${siteUrl}/blog/${baseSlug || localizedSlug}` });
-  hreflangAlternates.push({ lang: currentHreflang, href: `${siteUrl}/${(lang || 'en').toLowerCase()}/blog/${localizedSlug}` });
 }
 ---
 
@@ -69,6 +76,7 @@ if (baseSlug && slugMap[baseSlug]) {
   about={post.data.about}
   mentions={post.data.mentions}
   sources={post.data.sources}
+  noindex={post.data.noindex}
   lang={lang}
   hreflangAlternates={hreflangAlternates}
   faqs={faqs}

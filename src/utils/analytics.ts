@@ -50,7 +50,7 @@ function getPageType(pathname: string): PageType {
   if (/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?blog\/[^/]+$/i.test(clean)) return 'blog_post';
   if (/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?blog$/i.test(clean)) return 'blog_index';
   if (clean.startsWith('/docs')) return 'docs';
-  if (clean === '/privacy' || clean === '/terms') return 'legal';
+  if (clean === '/privacy' || clean === '/terms' || clean === '/about' || clean === '/editorial-policy') return 'legal';
   return 'other';
 }
 
